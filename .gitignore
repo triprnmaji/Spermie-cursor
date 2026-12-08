@@ -1,0 +1,4 @@
+scripts/backup_cursors.json
+scripts/ClickFX.exe
+__pycache__/
+*.pyc
