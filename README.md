@@ -1,4 +1,4 @@
-# Spermie — Custom Animated Desktop Cursor & ClickFX (Windows)
+# Spermie - Custom Animated Desktop Cursor & ClickFX (Windows)
 
 Full cursor pack berformat `.ani` (13 action berbeda) + **ClickFX** (efek ripple air & percikan gelembung saat klik / double-click).
 
@@ -8,13 +8,19 @@ Full cursor pack berformat `.ani` (13 action berbeda) + **ClickFX** (efek ripple
 
 ## Cara Pasang (1-Click Ready)
 
+### Opsi A: One-File App (`dist/Spermie.exe`, cukup kirim 1 file!)
+Download & double-click **[dist/Spermie.exe](dist/Spermie.exe)**:
+- Tidak perlu Python atau ekstrak folder (26 file `.ani` + ClickFX sudah tertanam di dalam 1 `.exe`).
+- Pilih tema **White Classic** / **Neon Cyan**, ukuran (`32`–`56 px`), toggle **ClickFX**, lalu klik **Pasang Kursor Sekarang** (atau **Reset Default** kapan saja).
+
+### Opsi B: Langsung via `.bat` di Folder Ini
 Buka folder ini di File Explorer lalu **double-click**:
 
-1. **`1_Pasang_White.bat`** — Pasang Full Pack tema **White** (13 action: Arrow putih, Hand cyan excited + click ring, Wait muter ngejar ekor, IBeam, No merah, dll).
-2. **`2_Pasang_Cyan.bat`** — Pasang Full Pack tema **Cyan** (13 action: Arrow neon cyan, Hand magenta excited, dll).
-3. **`3_Reset_Default.bat`** — Kembalikan semua kursor & ukuran ke setelan awal Windows (dan matikan ClickFX).
-4. **`4_Nyalakan_ClickFX.bat`** — Nyalakan efek klik & double-click (berjalan ringan di System Tray).
-5. **`5_Matikan_ClickFX.bat`** — Matikan efek klik kapan saja.
+1. **`1_Pasang_White.bat`** : Pasang Full Pack tema **White** (13 action: Arrow putih, Hand cyan excited + click ring, Wait muter ngejar ekor, IBeam, No merah, dll).
+2. **`2_Pasang_Cyan.bat`** : Pasang Full Pack tema **Cyan** (13 action: Arrow neon cyan, Hand magenta excited, dll).
+3. **`3_Reset_Default.bat`** : Kembalikan semua kursor & ukuran ke setelan awal Windows (dan matikan ClickFX).
+4. **`4_Nyalakan_ClickFX.bat`** : Nyalakan efek klik & double-click (berjalan ringan di System Tray).
+5. **`5_Matikan_ClickFX.bat`** : Matikan efek klik kapan saja.
 
 > Backup otomatis semua setelan awal disimpan di `scripts\backup_cursors.json` sebelum pertama kali diubah.
 
