@@ -2,7 +2,7 @@ param(
     [ValidateSet("white", "cyan")]
     [string]$Variant = "white",
     [ValidateRange(32, 128)]
-    [int]$CursorSize = 40,
+    [int]$CursorSize = 48,
     [switch]$DryRun
 )
 
