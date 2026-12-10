@@ -7,36 +7,39 @@ $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 . (Join-Path $scriptDir "common.ps1")
 
 $backupPath = Join-Path $scriptDir "backup_cursors.json"
+$defaults = Get-WindowsDefaultCursorMap
 $restoreMap = @{}
+foreach ($k in $defaults.Keys) { $restoreMap[$k] = $defaults[$k] }
 $restoreSize = 32
+$poisoned = $false
 
 if (Test-Path $backupPath) {
     $backup = Get-Content -Path $backupPath -Raw | ConvertFrom-Json
     foreach ($key in $script:SpermieCursorKeys) {
         if ($null -ne $backup.PSObject.Properties[$key] -and $null -ne $backup.$key) {
-            $restoreMap[$key] = [string]$backup.$key
-        } else {
-            $restoreMap[$key] = ""
+            $val = [string]$backup.$key
+            if (Test-CustomCursorPackPath $val) {
+                $poisoned = $true
+            } else {
+                $restoreMap[$key] = $val
+            }
         }
     }
-    if ($null -ne $backup.PSObject.Properties["CursorBaseSize"] -and $null -ne $backup.CursorBaseSize) {
+    if (-not $poisoned -and $null -ne $backup.PSObject.Properties["CursorBaseSize"] -and $null -ne $backup.CursorBaseSize) {
         $restoreSize = [int]$backup.CursorBaseSize
-    }
-} else {
-    foreach ($key in $script:SpermieCursorKeys) {
-        $restoreMap[$key] = ""
     }
 }
 
 if ($DryRun) {
-    foreach ($key in $script:SpermieCursorKeys) {
-        Write-Host "[DryRun] $key -> '$($restoreMap[$key])'"
-    }
-    Write-Host "[DryRun] CursorBaseSize -> $restoreSize"
+    Write-Host "[DryRun] Arrow -> '$($restoreMap['Arrow'])', CursorBaseSize -> $restoreSize (poisoned=$poisoned)"
     exit 0
 }
 
-Set-WindowsCursorsAndSize -CursorMap $restoreMap -CursorSize $restoreSize
+if ($poisoned -and (Test-Path $backupPath)) {
+    Remove-Item -Force -ErrorAction SilentlyContinue $backupPath
+}
+
+Set-WindowsCursorsAndSize -CursorMap $restoreMap -CursorSize $restoreSize -MarkWindowsDefault
 $null = Stop-SpermieClickFX
 
-Write-Host "Semua cursor ($($script:SpermieCursorKeys.Count) action + ukuran $restoreSize px) berhasil dikembalikan ke setelan awal."
+Write-Host "Semua cursor ($($script:SpermieCursorKeys.Count) action + ukuran $restoreSize px) berhasil dikembalikan ke Windows Default."
